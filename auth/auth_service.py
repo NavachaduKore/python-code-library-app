@@ -5,8 +5,9 @@ app = Flask(__name__)
 
 import os
 
-def get_db()
-    return mysql.connector.connecthost=os.getenv("DB_HOST", "db"),
+def get_db():
+    return mysql.connector.connect(
+        host=os.getenv("DB_HOST", "db"),
         user=os.getenv("DB_USER", "root"),
         password=os.getenv("DB_PASSWORD", "root"),
         database=os.getenv("DB_NAME", "digital_library")
@@ -41,4 +42,3 @@ def signin():
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5001, debug=True)
-

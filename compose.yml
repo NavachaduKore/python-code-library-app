@@ -1,7 +1,8 @@
+
 ---
 services:
   db:
-    image: shaikmustafa/arshad:db
+    image: navachandu13/flm2026:dbimage
     deploy:
       replicas: 1
     ports:
@@ -10,7 +11,7 @@ services:
       - mynetwork
 
   auth_service:
-    image: shaikmustafa/arshad:auth
+    image: navachandu13/flm2026:authimage
     deploy:
       replicas: 1
     ports:
@@ -19,10 +20,9 @@ services:
       - mynetwork
     depends_on:
       - db
-    
 
   book_service:
-    image: shaikmustafa/arshad:book
+    image: navachandu13/flm2026:bookimage
     deploy:
       replicas: 1
     ports:
@@ -31,8 +31,9 @@ services:
       - mynetwork
     depends_on:
       - db
+
   borrow_service:
-    image: shaikmustafa/arshad:borrow
+    image: navachandu13/flm2026:borrowimage
     deploy:
       replicas: 1
     ports:
@@ -43,7 +44,7 @@ services:
       - db
 
   frontend:
-    image: shaikmustafa/arshad:frontend
+    image: navachandu13/flm2026:appimage
     deploy:
       replicas: 1
     ports:
